@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Technical information to help you setup server and mobile application of Dinestream.">
+<meta name="keywords" content=" ">
+<title>Dinestream Installation Documentation | Dinestream Documentation</title>
+<link href="https://fonts.googleapis.com/css?family=Montserrat&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/syntax.css">
+
+<link rel="stylesheet" type="text/css" href="../../../maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+<!--<link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">-->
+<link rel="stylesheet" href="css/modern-business.css">
+<!-- Latest compiled and minified CSS -->
+<link rel="stylesheet" href="../../../maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+<link rel="stylesheet" href="css/customstyles.css">
+<link rel="stylesheet" href="css/boxshadowproperties.css">
+<!-- most color styles are extracted out to here -->
+<link rel="stylesheet" href="css/theme-blue.css">
+<link href="https://fonts.googleapis.com/css?family=Open+Sans&amp;display=swap" rel="stylesheet">
+
+<script src="../../../cdnjs.cloudflare.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+
+<script src="../../../cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js"></script>
+<script src="js/jquery.navgoco.min.js"></script>
+
+
+<!-- Latest compiled and minified JavaScript -->
+<script src="../../../maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+<!-- Anchor.js -->
+<script src="../../../cdnjs.cloudflare.com/ajax/libs/anchor-js/2.0.0/anchor.min.js"></script>
+<script src="js/toc.js"></script>
+<script src="js/customscripts.js"></script>
+
+<link rel="shortcut icon" href="images/favicon.ico">
+
+<style type="text/css">
+    body {
+        font-family: 'Montserrat', sans-serif;
+        /*font-family: 'Open Sans', sans-serif;*/
+        font-size: 18px;
+    }    
+	.home {
+    	width: 100%;
+        height: 700px;
+        background: -moz-linear-gradient(to bottom,#5789B4 0,#2171B6 52%);
+        background: -webkit-linear-gradient(to bottom,#5789B4 0,#2171B6 52%);
+        background: linear-gradient(to bottom,#5789B4 0,#2171B6 52%);
+    }
+    .jumbo {
+    	border-radius: initial;
+        margin-bottom: auto;
+        z-index: 2;
+        position: absolute;
+        left: 0;
+        top: 260px;
+        right: 0;
+    }
+    #home-title {
+        font-size: 2.9em;
+        text-align: center;
+        color: #fff;
+        font-family: times, arial !important;
+        font-weight: 600;
+    }
+
+    #home-title-txt {
+        font-size: 22px;
+        text-align: center;
+        color: #fff;
+        font-family: open-sans, Tahoma, Verdana, sans-serif !important;
+    }
+
+    #scroll-down {
+        position: absolute;
+        left: 50%;
+        top: 300%;
+        z-index: 1;
+    }
+
+    #particles-js {
+      position: absolute;
+      width: 100%;
+      height: 700px;
+      background-color: transparent;  
+    }
+
+    .post-content {
+    	padding-top: 100px;
+    }
+
+    div#toc >ul::before {
+    	font-size: 24px;
+    }
+
+    .down-scroll a {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        z-index: 2;
+        display: inline-block;
+        -webkit-transform: translate(0,-50%);
+        transform: translate(0,-50%);
+        color: #fff;
+        font: 400 20px / 1 'Josefin Sans', sans-serif;
+        letter-spacing: .1em;
+        text-decoration: none;
+        transition: opacity .3s;
+        transition-duration: .5s;
+        transition-property: all;
+        transition-timing-function: ease-in-out;
+    }
+
+    #scroll-down a span
+    {
+    	position: absolute;
+    	top: 0;
+    	left: 50%;
+    	width: 45px;
+    	height: 45px;
+    	margin-left: -23px;
+    	border: 1px solid #fff;
+    	border-radius: 100%;
+    	box-sizing: border-box;
+    }
+
+    #scroll-down a span::after
+    {
+    	position: absolute;
+    	top: 50%;
+    	left: 50%;
+    	content: '';
+    	width: 16px;
+    	height: 16px;
+    	margin: -12px 0 0 -8px;
+    	border-left: 1px solid #fff;
+    	border-bottom: 1px solid #fff;
+    	-webkit-transform: rotate(-45deg);
+    	transform: rotate(-45deg);
+    	box-sizing: border-box;
+    }
+
+    #scroll-down a span::before
+    {
+    	position: absolute;
+    	top: 0;
+    	left: 0;
+    	z-index: -1;
+    	content: '';
+    	width: 44px;
+    	height: 44px;
+    	box-shadow: 0 0 0 0 rgba(255,255,255,.1);
+    	border-radius: 100%;
+    	opacity: 0;
+    	-webkit-animation: 3s infinite sdb03;
+    	animation: 3s infinite sdb03;
+    	box-sizing: border-box;
+    }
+
+    .down-scroll a:hover
+    {
+    	transition: all 1s ease;
+    	-webkit-transition: 1s ease-out;
+    	-moz-transition: 1s ease-out;
+    	-o-transition: 1s ease-out;
+    	opacity: .5;
+    	transition: all 1s ease;
+    	bottom: 1%;
+    	color: #fff;
+    	-webkit-transition: 1s ease-out;
+    	-moz-transition: 1s ease-out;
+    	-o-transition: 1s ease-out;
+    	opacity: .5;
+    }
+
+    .container-fluid {
+        width: 100%;
+        padding-right: 15px;
+        padding-left: 15px;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .nav div.logo {
+        float: left;
+        width: auto;
+        height: auto;
+        padding-left: 3rem;
+    }
+
+    .nav {
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+        padding-left: 0;
+        margin-bottom: 0;
+        list-style: none;
+        width: 100%;
+        height: 65px;
+        position: absolute;
+        line-height: 40px;
+        text-align: center;
+        padding-top: 30px;
+        padding-bottom: 20px;
+        -webkit-transition: all .4s ease;
+        transition: all .4s ease;
+        z-index: 9999 !important;
+    }
+
+    footer {
+        color: #fff;
+        background-color: #2171B6;
+        padding-top: 137px;
+        padding-bottom: 40px;    
+        position: relative;
+        width: 100%;
+        z-index: 1;
+        overflow: hidden;
+        padding-left: 50px;
+        padding-right: 50px;
+        margin: 0;
+    }
+
+    .oval-wrap {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 232px;
+        background-color: #fff;
+        overflow: hidden;
+    }
+
+    .bg-oval {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        transform: translateX(-50%);
+        min-width: 2424px;
+        height: 866px;
+    }
+    .bg-oval img {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+
+    #footer-cta {
+        overflow: visible;
+        text-align: center;
+        padding-top: 438px;
+        padding-bottom: 19px;
+        position: relative;
+        width: 100%;
+        z-index: 1;
+        overflow: hidden;
+        padding-left: 50px;
+        padding-right: 50px;
+    }
+    #footer-cta .bg-wrap {
+        height: 460px;
+    }
+    .bg-wrap {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    #footer-cta .background {
+        width: 605px;
+        margin-left: -302px;
+    }
+    .background.cn {
+        left: 50%;
+        width: 1800px;
+        margin-left: -900px;
+    }
+    .basic-scaler {
+        transform-origin: center top;
+    }
+    .background {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 0;
+    }
+    #footer-cta.on .blob {
+        -webkit-animation: floatY infinite 10s ease-in-out;
+        -moz-animation: floatY infinite 10s ease-in-out;
+        animation: floatY infinite 10s ease-in-out;
+        animation-fill-mode: forwards;
+        animation-duration: 8s;
+    }
+    #footer-cta .blob[data-num="1"] {
+        width: 150px;
+        left: 50px;
+        top: 242px;
+    }
+    .part {
+        position: absolute;
+        left: 40px;
+        top: 0;
+    }
+    #footer-cta .background .main {
+        width: 505px;
+    }
+
+    .part img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    #footer-cta.on .blob[data-num="2"] {
+        animation-delay: -5s;
+    }
+    #footer-cta.on .blob {
+        -webkit-animation: floatY infinite 10s ease-in-out;
+        -moz-animation: floatY infinite 10s ease-in-out;
+        animation: floatY infinite 10s ease-in-out;
+        animation-fill-mode: forwards;
+        animation-duration: 8s;
+    }
+    #footer-cta .blob[data-num="2"] {
+        width: 130px;
+        left: 410px;
+        top: 65px;
+    }
+
+    #footer-cta.on .blob[data-num="2"] img {
+        animation-delay: -4s;
+    }
+    #footer-cta.on .blob img {
+        -webkit-animation: aboutWheelSpin infinite 15s linear;
+        -moz-animation: aboutWheelSpin infinite 15s linear;
+        animation: aboutWheelSpin infinite 15s linear;
+        animation-fill-mode: forwards;
+        animation-duration: 8s;
+    }
+
+    #footer-cta .man {
+        width: 140px;
+        left: 355px;
+        top: 120px;
+    }
+
+    .documentation {
+        padding-bottom: 100px;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+        padding-left: 50px;
+        padding-right: 50px;
+    }
+
+    .section-col {
+        /*margin-top: 150px;*/
+    }
+
+    .section-title, #introduction {
+        font-size: 33px;
+        line-height: 1.55;    
+        margin-bottom: 20px;
+        color: #2171B6;
+        font-family: times, arial;
+    }
+
+    .letter {
+      display: inline-block;
+      line-height: 1em;
+    }
+
+    .seperator {
+        padding: 100px 0;
+    }
+
+    @media screen and (min-width: 992px) {
+        .section-col {
+            margin-top: 80px;
+        }
+    }
+
+    @-webkit-keyframes sdb03{0%,100%{opacity:0}30%{opacity:1}60%{box-shadow:0 0 0 60px rgba(255,255,255,.1);opacity:0}} 
+
+    @keyframes sdb03{0%,100%{opacity:0}30%{opacity:1}60%{box-shadow:0 0 0 60px rgba(255,255,255,.1);opacity:0}} 
+
+    @keyframes floatY {
+      0% {
+        transform: translateY(-20px);
+      }
+      50% {
+        transform: translateY(20px);
+      }
+      100% {
+        transform: translateY(-20px);
+      }
+    }
+    .float-y {
+      -webkit-animation: floatY infinite 10s ease-in-out;
+      -moz-animation: floatY infinite 10s ease-in-out;
+      animation: floatY infinite 10s ease-in-out;
+      animation-fill-mode: forwards;
+    }
+
+    @keyframes aboutWheelSpin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    .about-wheelspin {
+      -webkit-animation: aboutWheelSpin infinite 15s linear;
+      -moz-animation: aboutWheelSpin infinite 15s linear;
+      animation: aboutWheelSpin infinite 15s linear;
+      animation-fill-mode: forwards;
+    }
+
+</style>
+
+    <script>
+        $(document).ready(function() {
+            // Initialize navgoco with default options
+            $("#mysidebar").navgoco({
+                caretHtml: '',
+                accordion: true,
+                openClass: 'active', // open
+                save: false, // leave false or nav highlighting doesn't work right
+                cookie: {
+                    name: 'navgoco',
+                    expires: false,
+                    path: '/'
+                },
+                slide: {
+                    duration: 400,
+                    easing: 'swing'
+                }
+            });
+
+            $("#collapseAll").click(function(e) {
+                e.preventDefault();
+                $("#mysidebar").navgoco('toggle', false);
+            });
+
+            $("#expandAll").click(function(e) {
+                e.preventDefault();
+                $("#mysidebar").navgoco('toggle', true);
+            });
+
+        });
+
+    </script>
+    <script>
+        $(function () {
+            $('[data-toggle="tooltip"]').tooltip()
+        })
+    </script>
+    <script>
+        $(document).ready(function() {
+            $("#tg-sb-link").click(function() {
+                $("#tg-sb-sidebar").toggle();
+                $("#tg-sb-content").toggleClass('col-md-9');
+                $("#tg-sb-content").toggleClass('col-md-12');
+                $("#tg-sb-icon").toggleClass('fa-toggle-on');
+                $("#tg-sb-icon").toggleClass('fa-toggle-off');
+            });
+        });
+    </script>
+    
+
+</head>
+<body>
+
+    <!-- Page Content -->
+
+        <div class="container documentation">
+          <div id="main">
+
+            <!-- Content Row -->
+            <div class="row">
+                
+                
+
+                <!-- Content Column -->
+                <div class="col-md-12" id="tg-sb-content">
+                    
+
+<div class="post-content">
+
+   
+
+    
+
+
+    
+
+
+    
+
+  <div>
+  <h1 id="introduction">Introduction</h1>
+  <p>The app is connected with Laravel 6 based CMS using REST APIs, the following documentation will guide you through the process to connect the app with your backend.
+This guide assumes you have some experience in setting up PHP based web applications and <a href="https://laravel.com/docs/6.x/">Laravel Framework 6</a>.</p>
+</div>
+
+<div class="row">
+  <div class="col-md-12 section-col">
+    <h2 id="server-title" class="section-title">Instructions for setting up server</h2>
+    <p>Following section explains how to setup our Laravel based code on server and configure it properly</p>
+  </div>
+</div>
+
+<div>
+
+  <ol>
+    <li>
+      <h3 id="server-requirement">Server Requirement</h3>
+
+      <p>The server on which you are going to deploy the backend must fulfill the following requirements:</p>
+      <ul>
+        <li>PHP &gt;= 7.3</li>
+        <li>Mysql 5.8</li>
+        <li>OpenSSL PHP Extension</li>
+        <li>PDO PHP Extension</li>
+        <li>Mbstring PHP Extension</li>
+        <li>Tokenizer PHP Extension</li>
+        <li>XML PHP Extension</li>
+      </ul>
+    </li>
+    <li>
+      <h3 id="code-structure">Code structure:</h3>
+      <p>Core functionality is divided into composer packages, if you go through composer.json, you will find packages starting with name “vtlabs”, these packages contains the core logic of the application such as user management, ecommerce, appointments, payments etc. If you wish to see or change the core code, open the resepective package from <code class="language-plaintext highlighter-rouge">vendor/vtlabs</code> and make the edit. Following are path to some important packages, there can be more, please feel free to explore <code class="language-plaintext highlighter-rouge">vendor/vtlabs</code> folder:</p>
+      <ul>
+        <li><strong>core</strong> - Contains the code that acts as base for other packages. User related APIs, api authentication etc. are written in this package</li>
+        <li><strong>category</strong> - Contains the code related to category management</li>
+        <li><strong>ecommerce</strong> - Contains the code related to ecommerce and table booking</li>
+        <li><strong>payments</strong> - This package is responsible for handling payments</li>
+      </ul>
+    </li>
+    <li>
+      <h3 id="deploying-backend">Deploying Backend</h3>
+      <p>Deploying the code on server is an easy process, you just need to unzip the zip file that you recieved from us and after setting few configurations values you are good to go.</p>
+
+      <p>Follow these steps(we are using indicative names here, actual name and values might differ):</p>
+      <ul>
+        <li>Extract the <code class="language-plaintext highlighter-rouge">Dinestream.zip</code> on your server</li>
+        <li>For example if your domain is <code class="language-plaintext highlighter-rouge">http://Dinestream.com</code> then you will be able to access the backend as <code class="language-plaintext highlighter-rouge">http://Dinestream.com/Dinestream/public</code></li>
+        <li><code class="language-plaintext highlighter-rouge">public</code> folder contains the entry point of backend service that is <code class="language-plaintext highlighter-rouge">index.php</code></li>
+      </ul>
+    </li>
+    <li>
+      <h3 id="configuration">Configuration</h3>
+      <p>All the major configuration values you will need to set in <code class="language-plaintext highlighter-rouge">.env</code> file, which is present in root folder of the accompanied source code. Following are the most important values, you may set other values in .env as well if you have experience and requirment to do so. If for some reason this value doesn’t exists in your .env file you can add them:</p>
+
+      <ul>
+        <li><strong>App related -  Very Important</strong>:
+          <ul>
+            <li>APP_NAME: Title of your app</li>
+            <li>APP_URL: Url of your backend</li>
+          </ul>
+        </li>
+        <li><strong>Database related -  Very Important</strong>:
+          <ul>
+            <li>DB_HOST: Database host, usually it’s localhost</li>
+            <li>DB_PORT: Database port, incase of mysql it’s usually 3306</li>
+            <li>DB_DATABASE: Database Name</li>
+            <li>DB_USERNAME: Database username</li>
+            <li>DB_PASSWORD: Database password</li>
+          </ul>
+        </li>
+        <li><strong>Firebase related -  Very Important</strong>:
+          <ul>
+            <li>FIREBASE_ID: Required to succefully login through FB/Google, Value: <code class="language-plaintext highlighter-rouge">&lt;firebase-project-id&gt;</code>. If not setup properly authentication in your app will not work properly.</li>
+          </ul>
+        </li>
+        <li><strong>Push Notification related</strong>:
+          <ul>
+            <li>ONESIGNAL_APP_ID_CUSTOMER</li>
+            <li>ONESIGNAL_REST_API_CUSTOMER</li>
+            <li>ONESIGNAL_APP_ID_VENDOR</li>
+            <li>ONESIGNAL_REST_API_VENDOR</li>
+            <li>ONESIGNAL_APP_ID_DELIVERY</li>
+            <li>ONESIGNAL_REST_API_DELIVERY</li>
+          </ul>
+
+          <p>If you need more configuration or advance setting, you can look for keys starting with MAIL_ in .env</p>
+        </li>
+      </ul>
+    </li>
+    <li>
+      <h3 id="database">Database</h3>
+      <p>In accompanied source code you will find a sql file named Dinestream.sql. Create the database and then import the file in your database.</p>
+    </li>
+    <li>
+      <h3 id="file-uploads">File uploads</h3>
+      <p>File uploaded in the application or backend are stored in <code class="language-plaintext highlighter-rouge">public/storage</code> folder. Make sure this folder has appropriate write permissions(for example: 777)</p>
+    </li>
+    <li>
+      <h3 id="admin-panel">Admin Panel</h3>
+      <p>Admin panel is developed in Angular 9 and shipped in seperate folder. Backend code contains compiled version of angular code. For getting started you will need to update app title and base url.</p>
+      <ul>
+        <li>Open <code class="language-plaintext highlighter-rouge">public/admin/assets/appConfig.json</code></li>
+        <li>Update value of <code class="language-plaintext highlighter-rouge">appName</code> and <code class="language-plaintext highlighter-rouge">apiBaseUrl</code></li>
+      </ul>
+
+      <p>If you need to make any changes in admin other than this, follow next steps:</p>
+      <ul>
+        <li>Open <code class="language-plaintext highlighter-rouge">Dinestream-admin.zip</code>, it’s an Angualr 9 based project, <code class="language-plaintext highlighter-rouge">nodejs</code> version 12 or above is required to compile the code.</li>
+        <li>Run <code class="language-plaintext highlighter-rouge">npm install</code> command if this your first time</li>
+        <li>If you are not familiar with Angular 9 we will suggest you to get basic idea from <a href="https://angular.io/guide/quickstart">https://angular.io/guide/quickstart</a></li>
+        <li>After making the required changes issue a command <code class="language-plaintext highlighter-rouge">ng build --prod --base-href=/admin/</code>.</li>
+        <li><code class="language-plaintext highlighter-rouge">base-href</code> value will change if your admin folder is nested in subfolders. <code class="language-plaintext highlighter-rouge">/admin</code> value will work if you can access the admin using this url <code class="language-plaintext highlighter-rouge">https://Dinestream.com/admin</code>. If for example your admin is accesible from <code class="language-plaintext highlighter-rouge">https://Dinestream.com/Dinestream/admin/</code> then you will have to use <code class="language-plaintext highlighter-rouge">base-href=/Dinestream/admin/</code> in the last command.</li>
+        <li>Now angular would have created/updated the <code class="language-plaintext highlighter-rouge">dist</code> folder in root with updated compiled files</li>
+        <li>You need to copy all the files in <code class="language-plaintext highlighter-rouge">dist</code> folder to you Laravel’s <code class="language-plaintext highlighter-rouge">public/admin</code> folder.</li>
+        <li>For example <code class="language-plaintext highlighter-rouge">cp -r Dinestream-angular/dist/* Dinestream/public/admin/</code> assuming <code class="language-plaintext highlighter-rouge">Dinestream-angular</code> is your angular project folder and <code class="language-plaintext highlighter-rouge">Dinestream</code> is your laravel project folder</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="row">
+  <div class="col-sm-4 col-sm-offset-4 seperator">
+    <img src="images/horizontal-line.svg" width="282" height="" />
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 section-col">
+    <h2 id="mobile-title" class="section-title">Instructions for building android mobile app</h2>
+    <p>Following section explains how to connect Andrioid App to server and built it properly</p>
+  </div>
+</div>
+<div>
+  <ol>
+    <li>
+      <h3 id="download-and-setup-ionic">Download And Setup Ionic</h3>
+      <ul>
+        <li>Install Node.js version 13.14.0 on your system <a href="https://nodejs.org/en/blog/release/v13.14.0/">https://nodejs.org/en/blog/release/v13.14.0/</a>.</li>
+        <li>Install node with installer and on screen instructions.</li>
+        <li>Verify node installation by running <code class="language-plaintext highlighter-rouge">node -v</code> you should see version 13.14.0 output.</li>
+        <li>Install ionic globally 5.4.16 by running <code class="language-plaintext highlighter-rouge">npm install -g ionic@5.4.16</code>.</li>
+        <li>Verify ionic installation by running <code class="language-plaintext highlighter-rouge">ionic -v</code> you should see version 5.4.16 output.</li>
+        <li>Install cordova globally for platform builds by running <code class="language-plaintext highlighter-rouge">npm install -g cordova@10.0.0</code>.</li>
+        <li>Verify installation by running <code class="language-plaintext highlighter-rouge">cordova -v</code> you should see version 10.0.0 output.</li>
+      </ul>
+    </li>
+    <li>
+      <h3 id="firebase-setup">Firebase Setup</h3>
+      <ul>
+        <li>Create one firebase project and add respective applications in that project. <a href="https://console.firebase.google.com/">https://console.firebase.google.com/</a></li>
+        <li>Add your machine’s SHA-1 certificate for firebase authenticaiton. <a href="https://stackoverflow.com/questions/15727912/sha-1-fingerprint-of-keystore-certificate">https://stackoverflow.com/questions/15727912/sha-1-fingerprint-of-keystore-certificate</a></li>
+        <li>Enable Phone auth under Authentication, you may with to add test numbers here to check and verify basic flow.</li>
+        <li>Enable Realtime with following rules to avoid any warnings.
+  {“rules”:{“fire_app”:{“.read”:true,”.write”:true},”users”:{“.read”:true,”.write”:true},”deliveries”:{“.read”:true,”.write”:true},”vendors”:{“.read”:true,”.write”:true},”orders”:{“.read”:true,”.write”:true}}}</li>
+        <li>Enable Storage with following rules.
+  rules_version = ‘2’; service firebase.storage { match /b/{bucket}/o { match /{allPaths=**} { allow read, write; } } }</li>
+        <li>Keep a note of your Application IDs(package names), google-services.json files, Web API Key, Project ID and keys from Cloud Settings for OneSignal setup.<a href="https://app.onesignal.com/apps/new">https://app.onesignal.com/apps/new</a></li>
+      </ul>
+    </li>
+    <li>
+      <h3 id="setup-and-customization">Setup And Customization</h3>
+      <ul>
+        <li>Add configuration files(google-services.json) aquired from step 2 into respective project’s app folder.</li>
+        <li>
+          <p>Basic configuration requires 3 files to be edited. -&gt; <code class="language-plaintext highlighter-rouge">config.xml</code>, <code class="language-plaintext highlighter-rouge">src/app/app.config.ts</code> and <code class="language-plaintext highlighter-rouge">package.json</code>.</p>
+        </li>
+        <li><code class="language-plaintext highlighter-rouge">resources</code> folder
+          <ul>
+            <li>To change app icon and splash in your template for refer <a href="https://stackoverflow.com/questions/55813237/how-to-change-default-app-icon-and-splash-screen-in-ionic-4-application">https://stackoverflow.com/questions/55813237/how-to-change-default-app-icon-and-splash-screen-in-ionic-4-application</a>.</li>
+          </ul>
+        </li>
+        <li><code class="language-plaintext highlighter-rouge">src/app</code> folder
+          <ul>
+            <li>Here show all components first and to change according your screens.</li>
+            <li><code class="language-plaintext highlighter-rouge">app.config.ts</code> includes all other necessary variables. Let’s look at each of them.</li>
+            <li><code class="language-plaintext highlighter-rouge">appName</code> Here you put in your app name, this one is used to display app’s name inside the app.</li>
+            <li><code class="language-plaintext highlighter-rouge">apiBase</code> Here comes your backend/server/api integration. Fill in your api base url. For example -&gt; <code class="language-plaintext highlighter-rouge">apiBase: "https://yourdomain.com/"</code></li>
+            <li><code class="language-plaintext highlighter-rouge">googleApiKey</code> This is used for google maps services. Go to your Project in firebase console. Go to settings - General tab and copy <code class="language-plaintext highlighter-rouge">Web API Key</code> and paste in here.</li>
+            <li><code class="language-plaintext highlighter-rouge">oneSignalAppId</code> Register your apps here <a href="https://app.onesignal.com/">https://app.onesignal.com/</a> (3 - user’s, store’s and delivery guy’s application). Get respective OneSignal app ID’s to copy in here.</li>
+            <li><code class="language-plaintext highlighter-rouge">oneSignalGPSenderId</code> This is used for google maps services. Go to your Project in firebase console. Go to settings - Cloud Messaging tab and copy <code class="language-plaintext highlighter-rouge">Sender ID</code> and paste in here.</li>
+            <li><code class="language-plaintext highlighter-rouge">firebaseConfig</code> Used for firebase realtime database, google authentication and phone authentication. See this for setup instructions <a href="https://firebase.google.com/docs/web/setup#config-object">https://firebase.google.com/docs/web/setup#config-object</a>.</li>
+          </ul>
+        </li>
+        <li><code class="language-plaintext highlighter-rouge">assets</code> folder
+          <ul>
+            <li><code class="language-plaintext highlighter-rouge">images</code> To change logo and other image assets (only <code class="language-plaintext highlighter-rouge">.png</code> files) in your templete from <code class="language-plaintext highlighter-rouge">src/assets/images</code>.</li>
+            <li>To chnage other image assets (other <code class="language-plaintext highlighter-rouge">name</code> image). Here you put assets path <code class="language-plaintext highlighter-rouge">src/assets/image_name.png</code> in your screen <code class="language-plaintext highlighter-rouge">app</code> <code class="language-plaintext highlighter-rouge">your_page_name.page.html</code>. to display same screen.</li>
+          </ul>
+        </li>
+        <li><code class="language-plaintext highlighter-rouge">Changing Colours And Theme Settings</code>
+          <ul>
+            <li>For this you’ll have to focus on two files. i.e.</li>
+            <li><code class="language-plaintext highlighter-rouge">src/global.scss</code> - containing application’s primary colours and overall styling of various components.</li>
+            <li><code class="language-plaintext highlighter-rouge">src/theme/variables.scss</code> - containing primary colours for various widgets used throughout the application. For example radio buttons. Also used for dark mode colouring.</li>
+            <li>Find <code class="language-plaintext highlighter-rouge">--primary</code> and <code class="language-plaintext highlighter-rouge">--secondary</code> in <code class="language-plaintext highlighter-rouge">global.scss</code> to change main <code class="language-plaintext highlighter-rouge">respective colour</code> of the app. Other colour codes below are also customizable.</li>
+            <li>Find <code class="language-plaintext highlighter-rouge">--ion-color-primary</code> in <code class="language-plaintext highlighter-rouge">theme/variable.scss</code> to change main <code class="language-plaintext highlighter-rouge">respective colour</code> of widgets in application.</li>
+            <li>Find <code class="language-plaintext highlighter-rouge">@media (prefers-color-scheme: dark)</code> in <code class="language-plaintext highlighter-rouge">theme/variable.scss</code> and uncomment everything below from here to enable System wide dark mode colour settings.</li>
+          </ul>
+        </li>
+        <li><code class="language-plaintext highlighter-rouge">config.xml</code>
+          <ul>
+            <li><code class="language-plaintext highlighter-rouge">config.xml</code> has two values. Your template’s package name/template id in id parameter in line no. 2. and template name in line number 3.</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li>
+      <h3 id="first-run">First Run</h3>
+      <ul>
+        <li><strong>Requires Step 1: Download And Setup Ionic</strong></li>
+        <li>Open your desired cmd/terminal and navigate to the source folder (project).</li>
+        <li>run <code class="language-plaintext highlighter-rouge">npm install</code> to install project dependencies.</li>
+        <li>then run <code class="language-plaintext highlighter-rouge">ionic serve</code> to run your project in browser.</li>
+        <li>Entering into <code class="language-plaintext highlighter-rouge">INSPECT</code> mode of browser to see mobile view of the app</li>
+        <li>For desk angular application, run <code class="language-plaintext highlighter-rouge">npm install</code> to install dependencies and <code class="language-plaintext highlighter-rouge">ng serve --open</code> to run project in default browser.</li>
+      </ul>
+    </li>
+    <li>
+      <h3 id="platform-builds">Platform Builds</h3>
+      <ul>
+        <li>For desk angular application, run <code class="language-plaintext highlighter-rouge">ng build --prod --base-href=/desk/</code> to build distribution directory.</li>
+        <li><strong>Requires Step 1: Download And Setup Ionic</strong></li>
+        <li>Download and install Java here: <a href="https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html">https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html</a></li>
+        <li>Android SDK setup. We recommend installing <code class="language-plaintext highlighter-rouge">Android Studio</code> for easy setup. <a href="https://developer.android.com/studio/">https://developer.android.com/studio/</a></li>
+        <li><code class="language-plaintext highlighter-rouge">Android Build</code>
+          <ul>
+            <li>To add platform run <code class="language-plaintext highlighter-rouge">ionic cordova platform add android@8.1.0</code></li>
+            <li>To prepare platform run <code class="language-plaintext highlighter-rouge">ionic cordova prepare android</code></li>
+            <li>To build debuggable .apk file run <code class="language-plaintext highlighter-rouge">ionic cordova build android --prod</code></li>
+            <li>To build release unsigned .apk file run <code class="language-plaintext highlighter-rouge">ionic cordova build android --prod --release</code></li>
+            <li>To generate a <code class="language-plaintext highlighter-rouge">Keystore</code> refer this. <a href="https://stackoverflow.com/questions/11446121/how-do-i-generate-a-keystore-for-google-play">https://stackoverflow.com/questions/11446121/how-do-i-generate-a-keystore-for-google-play</a></li>
+            <li>To sign builds and publishing refer this. <a href="https://ionicframework.com/docs/deployment/play-store">https://ionicframework.com/docs/deployment/play-store</a>.</li>
+          </ul>
+        </li>
+        <li><code class="language-plaintext highlighter-rouge">iOS Build</code>
+          <ul>
+            <li>To add platform run <code class="language-plaintext highlighter-rouge">ionic cordova platform add ios@5.1.1</code></li>
+            <li>To prepare platform run <code class="language-plaintext highlighter-rouge">ionic cordova prepare ios</code></li>
+            <li>To build debuggable .apk file run <code class="language-plaintext highlighter-rouge">ionic cordova build ios --prod</code></li>
+            <li>Opening respective project, open the .xcworkspace file in ./platforms/ios/ to start Xcode.</li>
+            <li>For XCode setup refer this. <a href="https://ionicframework.com/docs/developing/ios">https://ionicframework.com/docs/developing/ios</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li>
+      <h3 id="deployment-of-applications">Deployment Of Applications</h3>
+      <ul>
+        <li>Signing Builds
+          <ul>
+            <li><code class="language-plaintext highlighter-rouge">Android</code>
+              <ul>
+                <li>To sign builds and publishing refer this. <a href="https://ionicframework.com/docs/deployment/play-store">https://ionicframework.com/docs/deployment/play-store</a>.</li>
+              </ul>
+            </li>
+            <li><code class="language-plaintext highlighter-rouge">iOS</code>
+              <ul>
+                <li>To sign builds and publishing refer this. <a href="https://ionicframework.com/docs/deployment/app-store">https://ionicframework.com/docs/deployment/app-store</a>.</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>Deploying apps on Google Play Store and Apple App Store is out of the scope of this document.</li>
+        <li>Kindly refer to this <a href="https://ionicframework.com/docs/intro/deploying/">guide</a> for further instructions.</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+
+    <div class="tags">
+        
+    </div>
+
+
+
+
+</div>
+
+
+
+                </div>
+                <!-- /.row -->
+            </div>           
+  <!-- /.container -->
+</div>
+<!-- /#main -->
+</div>
+
+<div class="row footer" style="width:100%">
+    <a href="https://codecanyon.net/downloads"><img style="display: block; margin:auto; max-width:40%" src="images/rate-us-banner.gif" /></a>
+    <a href="https://codecanyon.net/downloads"><img style="display: block; margin:100px auto 20px auto; max-width:40%" src="images/how-to-rate.jpg" /></a>
+  </div>
+<footer>
+  <div class="oval-wrap"><div class="bg-oval"><img src="images/bgoval-dark.svg"></div></div>
+  <div class="row">
+    <div class="col-lg-12 footer" style="text-align: center;">
+     &copy;2021 Verbose Techlabs. All rights reserved. <br />
+      Site last generated: Oct 28, 2021 <br />
+     <p style="margin-top: 20px"><img src="images/company_logo.png" alt="Company logo"/></p>
+   </div>
+ </div>
+</footer>
+
+<script src="../../../cdnjs.cloudflare.com/ajax/libs/animejs/2.2.0/anime.min.js" integrity="sha256-BuxrUdr/4YoztQLxT6xmdO6hSQw2d6BtBUY1pteGds4=" crossorigin="anonymous"></script>
+<script src="../../../cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" crossorigin="anonymous"></script>
+
+<script type="text/javascript">
+	/* ---- particles.js config ---- */
+
+  particlesJS("particles-js", {
+    "particles": {
+      "number": {
+        "value": 100,
+        "density": {
+          "enable": false,
+          "value_area": 800
+        }
+      },
+      "color": {
+        "value": "#ffffff"
+      },
+      "shape": {
+        "type": "circle",
+        "stroke": {
+          "width": 0,
+          "color": "#000000"
+        },
+        "polygon": {
+          "nb_sides": 5
+        },
+        "image": {
+          "src": "img/github.svg",
+          "width": 100,
+          "height": 100
+        }
+      },
+      "opacity": {
+        "value": 0.4,
+        "random": false,
+        "anim": {
+          "enable": false,
+          "speed": 1,
+          "opacity_min": 0.1,
+          "sync": false
+        }
+      },
+      "size": {
+        "value": 3,
+        "random": true,
+        "anim": {
+          "enable": false,
+          "speed": 40,
+          "size_min": 0.1,
+          "sync": false
+        }
+      },
+      "line_linked": {
+        "enable": true,
+        "distance": 150,
+        "color": "#ffffff",
+        "opacity": 0.4,
+        "width": 1
+      },
+      "move": {
+        "enable": true,
+        "speed": 3,
+        "direction": "none",
+        "random": true,
+        "straight": false,
+        "out_mode": "out",
+        "bounce": true,
+        "attract": {
+          "enable": false,
+          "rotateX": 600,
+          "rotateY": 1200
+        }
+      }
+    },
+    "interactivity": {
+      "detect_on": "canvas",
+      "events": {
+        "onhover": {
+          "enable": true,
+          "mode": "grab"
+        },
+        "onclick": {
+          "enable": true,
+          "mode": "push"
+        },
+        "resize": true
+      },
+      "modes": {
+        "grab": {
+          "distance": 140,
+          "line_linked": {
+            "opacity": 1
+          }
+        },
+        "bubble": {
+          "distance": 400,
+          "size": 40,
+          "duration": 2,
+          "opacity": 8,
+          "speed": 3
+        },
+        "repulse": {
+          "distance": 200,
+          "duration": 0.4
+        },
+        "push": {
+          "particles_nb": 4
+        },
+        "remove": {
+          "particles_nb": 2
+        }
+      }
+    },
+    "retina_detect": true
+  });
+</script>
+
+</body>
+
+<!-- the google_analytics_id gets auto inserted from the config file -->
+
+
+
+<script>(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)})(window,document,'script','../../../www.google-analytics.com/analytics.js','ga');ga('create','UA-122814558-2','auto');ga('require','displayfeatures');ga('send','pageview');</script>
+
+</html>
